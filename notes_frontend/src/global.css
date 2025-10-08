@@ -1,16 +1,9 @@
 /**
  * WHAT IS THIS FILE?
  *
- * Globally applied styles for the ultralight Qwik template.
- * Uses a minimalistic light theme with specified color scheme.
+ * Global styles; extended to include the Ocean Professional theme and app layout.
  */
-
-:root {
-  --primary-color: #000000;
-  --secondary-color: #333333;
-  --accent-color: #0078d4;
-  --background-color: #ffffff;
-}
+@import url("./styles/theme.css");
 
 html {
   line-height: 1.5;
@@ -28,14 +21,141 @@ html {
     sans-serif;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--background-color);
-  color: var(--primary-color);
+  background: var(--ocean-bg);
+  color: var(--ocean-text);
   line-height: inherit;
 }
 
-* {
-  box-sizing: border-box;
+/* Layout shell */
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--ocean-border);
+  background: var(--ocean-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Content area with sidebar + editor */
+.content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-md);
+  background: var(--ocean-surface);
+  box-shadow: var(--shadow-sm);
+  min-height: 0;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .25rem;
+}
+.sidebar-list {
+  overflow: auto;
+  min-height: 0;
+}
+.note-item {
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-sm);
+  padding: .6rem .7rem;
+  margin-bottom: .5rem;
+  background: #fff;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+.note-item:hover {
+  background: #f8fafc;
+}
+.note-item:active {
+  transform: scale(0.997);
+}
+.note-item.active {
+  border-color: var(--ocean-primary);
+  background: #eff6ff;
+}
+.note-title {
+  margin: 0 0 .2rem 0;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ocean-text);
+}
+.note-preview {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--ocean-muted);
+}
+
+/* Editor */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-md);
+  background: var(--ocean-surface);
+  box-shadow: var(--shadow-sm);
+  min-height: 0;
+}
+.editor-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-sm);
+}
+.editor-content {
+  resize: vertical;
+  min-height: 40vh;
+  line-height: 1.6;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-sm);
+  padding: .8rem;
+}
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ocean-muted);
+  font-size: .85rem;
+}
+
+/* Responsive: collapse sidebar */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .editor {
+    order: 1;
+  }
 }

@@ -1,65 +1,34 @@
-# Qwik City App ⚡️
+# Ocean Notes (Qwik)
 
-- [Qwik Docs](https://qwik.dev/)
-- [Discord](https://qwik.dev/chat)
-- [Qwik GitHub](https://github.com/QwikDev/qwik)
-- [@QwikDev](https://twitter.com/QwikDev)
-- [Vite](https://vitejs.dev/)
+A modern notes UI built with Qwik and the Ocean Professional theme.
 
----
+Features
+- Sidebar list with title preview and updated time
+- Topbar with New, Delete, and Search (filters list)
+- Main editor with title and markdown/plain textarea
+- Autosave to local state; persisted via localStorage
+- Responsive layout with collapsible behavior on small screens
+- Ocean Professional styling: blue primary, amber accents, subtle shadows, rounded corners, soft gradient topbar
 
-## Project Structure
+Getting started
+- Development: npm start
+- Preview prod build: npm run preview
+- Build: npm run build
 
-This project is using Qwik with [QwikCity](https://qwik.dev/qwikcity/overview/). QwikCity is just an extra set of tools on top of Qwik to make it easier to build a full site, including directory-based routing, layouts, and more.
+Keyboard shortcuts
+- N: New note
+- Delete: Delete selected note (or Ctrl/Cmd+Backspace)
 
-Inside your project, you'll see the following directory structure:
+Structure
+- src/styles/theme.css: Theme variables and shared UI primitives
+- src/components/topbar.tsx: Top action bar + search
+- src/components/sidebar.tsx: Notes list
+- src/components/note-editor.tsx: Editor for the selected note
+- src/routes/index.tsx: App layout and state management
 
-```
-├── public/
-│   └── ...
-└── src/
-    ├── components/
-    │   └── ...
-    └── routes/
-        └── ...
-```
+Environment
+- No backend required yet; data is stored in localStorage under key "ocean-notes-v1".
 
-- `src/routes`: Provides the directory-based routing, which can include a hierarchy of `layout.tsx` layout files, and an `index.tsx` file as the page. Additionally, `index.ts` files are endpoints. Please see the [routing docs](https://qwik.dev/qwikcity/routing/overview/) for more info.
-
-- `src/components`: Recommended directory for components.
-
-- `public`: Any static assets, like images, can be placed in the public directory. Please see the [Vite public directory](https://vitejs.dev/guide/assets.html#the-public-directory) for more info.
-
-## Add Integrations and deployment
-
-Use the `npm run qwik add` command to add additional integrations. Some examples of integrations includes: Cloudflare, Netlify or Express Server, and the [Static Site Generator (SSG)](https://qwik.dev/qwikcity/guides/static-site-generation/).
-
-```shell
-npm run qwik add # or `yarn qwik add`
-```
-
-## Development
-
-Development mode uses [Vite's development server](https://vitejs.dev/). The `dev` command will server-side render (SSR) the output during development.
-
-```shell
-npm start # or `yarn start`
-```
-
-> Note: during dev mode, Vite may request a significant number of `.js` files. This does not represent a Qwik production build.
-
-## Preview
-
-The preview command will create a production build of the client modules, a production build of `src/entry.preview.tsx`, and run a local server. The preview server is only for convenience to preview a production build locally and should not be used as a production server.
-
-```shell
-npm run preview # or `yarn preview`
-```
-
-## Production
-
-The production build will generate client and server modules by running both client and server build commands. The build command will use Typescript to run a type check on the source code.
-
-```shell
-npm run build # or `yarn build`
-```
+Accessibility
+- Focus states for interactive elements
+- Buttons and inputs labeled with aria attributes where appropriate

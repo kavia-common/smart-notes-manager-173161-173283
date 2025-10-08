@@ -1,0 +1,96 @@
+:root {
+  --ocean-primary: #2563EB;
+  --ocean-secondary: #F59E0B;
+  --ocean-success: #F59E0B;
+  --ocean-error: #EF4444;
+  --ocean-bg: #f9fafb;
+  --ocean-surface: #ffffff;
+  --ocean-text: #111827;
+  --ocean-muted: #6b7280;
+  --ocean-border: #e5e7eb;
+
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(17, 24, 39, 0.1), 0 4px 6px -4px rgba(17, 24, 39, 0.1);
+
+  --gradient-soft: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(249,250,251,1));
+}
+
+body {
+  background: var(--ocean-bg);
+  color: var(--ocean-text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--ocean-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: .6rem .9rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .08s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+}
+.btn:focus {
+  outline: 2px solid rgba(37, 99, 235, .35);
+  outline-offset: 2px;
+}
+.btn:hover {
+  box-shadow: var(--shadow-md);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn.secondary {
+  background: var(--ocean-secondary);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ocean-text);
+  border: 1px solid var(--ocean-border);
+}
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.input {
+  background: #fff;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-sm);
+  padding: .6rem .8rem;
+  color: var(--ocean-text);
+  box-shadow: var(--shadow-sm) inset;
+}
+.input:focus {
+  outline: 2px solid rgba(37, 99, 235, .35);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--ocean-surface);
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.badge {
+  font-size: .75rem;
+  color: var(--ocean-muted);
+}
+
+.hide-sm {
+  display: inline;
+}
+@media (max-width: 900px) {
+  .hide-sm {
+    display: none;
+  }
+}
+
+.gradient-surface {
+  background: var(--gradient-soft);
+}
